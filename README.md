@@ -1,13 +1,7 @@
 # harshave
 
-Local HAR redaction you can inspect before sharing.
-
-A HAR attached to a bug report can expose credentials and private content.
-
-## Try it
-
-Install from the repository with Python 3.11+ in a virtual environment.
-The CLI uses only the standard library and works offline.
+Strip sensitive fields from a HAR before you attach it to a bug report.
+Everything runs locally. The input file is not changed.
 
 ```console
 $ python -m pip install .
@@ -17,16 +11,12 @@ $ harshave check examples/demo.har
 4 cookies dropped, 2 query items dropped, 1 redirect dropped
 All other source fields dropped, including comments and extensions.
 $ harshave scrub examples/demo.har -o share.har
-2 requests kept (order, methods, statuses, relative starts, timings)
-4 headers dropped, 3 bodies dropped, 1 host replaced, 2 paths replaced
-4 cookies dropped, 2 query items dropped, 1 redirect dropped
-All other source fields dropped, including comments and extensions.
 ```
 
-Both commands rebuild the same document in memory. Only scrub writes it.
-Counts cover header and cookie records, request postData objects and response
-content.text fields (even empty), distinct hosts, one path per entry,
-queryString records and nonempty redirectURL fields.
+In the synthetic demo, the real-looking URL becomes
+`https://host-01.invalid/path-0001`. Query values, cookies and bodies are
+dropped; the status code and duration remain useful for debugging.
+`check` and `scrub` apply the same rules. Only `scrub` writes a file.
 
 ## Output contract
 
