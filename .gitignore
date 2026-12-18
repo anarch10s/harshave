@@ -1,0 +1,7 @@
+/work/
+/outputs/
+/dist/
+.venv/
+__pycache__/
+*.har
+!examples/demo.har
