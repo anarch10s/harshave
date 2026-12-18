@@ -9,7 +9,6 @@ from .policy import Invalid, prepare
 
 
 def publish(path, document):
-    # A hard link creates the destination atomically and fails if it exists.
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as temp:
         staging = Path(temp.name)
         try:
