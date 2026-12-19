@@ -13,10 +13,18 @@ All other source fields dropped, including comments and extensions.
 $ harshave scrub examples/demo.har -o share.har
 ```
 
-In the synthetic demo, the real-looking URL becomes
-`https://host-01.invalid/path-0001`. Query values, cookies and bodies are
-dropped; the status code and duration remain useful for debugging.
-`check` and `scrub` apply the same rules. Only `scrub` writes a file.
+## Before and after
+
+The first request in [the synthetic fixture](examples/demo.har):
+
+| Field | Input | Export |
+| --- | --- | --- |
+| URL | Credentials, host, port, path, query and fragment | `https://host-01.invalid/path-0001` |
+| Request headers / cookies | 1 / 1 | 0 / 0 |
+| Method / status / duration | `POST` / `302` / 10.5 ms | Unchanged |
+
+`check` and `scrub` apply the same rules. Only `scrub` writes an output file.
+Review the result: timing and request order can still identify activity.
 
 ## Output contract
 
